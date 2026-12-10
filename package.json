@@ -1,0 +1,1 @@
+{"dependencies":{"ethers":"^6.13.0"},"description":"MandateVault: capped agent payments on QDay Aevum (chain 44005). The agent proposes. The contract disposes.","license":"MIT","name":"mandate-vault","private":true,"scripts":{"build:client":"pnpm --filter @mandate-vault/client build","eval":"node eval/run-eval.mjs"},"type":"module","version":"0.1.0"}

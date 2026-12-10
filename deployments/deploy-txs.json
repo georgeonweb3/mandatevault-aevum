@@ -1,0 +1,16 @@
+{
+  "deployer": "0xe44e21436A4398e3dfaeC3a54D87cbC3A39eb72c",
+  "payeeRegistry": {
+    "addr": "0xbDc470647b109c75E9D4e7cc57DfA9285a0f6095",
+    "hash": "0x78f800a195ff95c3eb26f6176ff2617d346026828343a29c622c0ee4242f504c",
+    "block": 4756668,
+    "gasUsed": "344754"
+  },
+  "mandateVault": {
+    "addr": "0xa61Fd4bAde04C03A52A40A5A4a6BAdEEc3F5cf26",
+    "hash": "0x1bf9bb077e4f087c2eba87e0d52e30705b36a02e309d15927c5827a5df9b543d",
+    "block": 4756804,
+    "gasUsed": "1560515"
+  },
+  "deployedAt": "2026-12-03T08:38:42.981Z"
+}

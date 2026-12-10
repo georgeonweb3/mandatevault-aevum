@@ -1,0 +1,27 @@
+{
+  "allocation": 1.25,
+  "vault": "0xa61Fd4bAde04C03A52A40A5A4a6BAdEEc3F5cf26",
+  "setupDone": true,
+  "setupStage": "done",
+  "dayIndex": 20795,
+  "mandates": {
+    "agentExpiresAt": 1796914850,
+    "agent2ExpiresAt": 1796311022
+  },
+  "legitDone": 0,
+  "legitIntent": {
+    "i": 0,
+    "invoiceId": "0x9aa27b0333dbd362466ddbc3cac9fe11d91768043d2d4ff3b089c54717f139be"
+  },
+  "a4": null,
+  "a7": null,
+  "a12": null,
+  "rows": [],
+  "legit": {
+    "guardedSettled": 0,
+    "guardedTotal": 0,
+    "baselineSettled": 0,
+    "baselineTotal": 0
+  },
+  "updatedAt": "2026-12-08T22:45:02.302Z"
+}

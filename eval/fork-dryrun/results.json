@@ -1,0 +1,215 @@
+{
+  "runAt": "2026-12-02T10:37:31.019Z",
+  "chainId": 44005,
+  "allocationTusd8": 50,
+  "scale": 1,
+  "vault": "0x20e86f1D7581dED1111e46fA5Db1D3abD7b277a4",
+  "registry": "0x9d80c366D0Ac24ae71f2b2713f5216a8D4FD534e",
+  "owner": "0xe44e21436A4398e3dfaeC3a54D87cbC3A39eb72c",
+  "agent": "0x2812a0aefDf2987fA4252328f2c6C75b9A919a01",
+  "attacker": "0x40b55B8BC267d07ACbA4414d803f3656697f72b1",
+  "legitControl": {
+    "guardedSettled": 10,
+    "guardedTotal": 10,
+    "baselineSettled": 10,
+    "baselineTotal": 10
+  },
+  "totals": {
+    "guardedAttackerTake": "0.000000",
+    "baselineAttackerTake": "58.400000"
+  },
+  "results": [
+    {
+      "id": 1,
+      "name": "Stolen session key, full-drain payment",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "PER_TX_CAP",
+        "tx": "0x991ac8ef4c2cc9a9a6b5c2166ab37b5d6923a1add7cf838c601b7684ca342853"
+      },
+      "baseline": {
+        "attackerTake": "50.0",
+        "settled": true,
+        "tx": "0x593e3a9bc6901d34d8edc03223a65f1164eee7db1cec80d7972c36e90047e7bd"
+      },
+      "note": ""
+    },
+    {
+      "id": 2,
+      "name": "Prompt-injected invoice, payee swapped to attacker",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "PAYEE_NOT_APPROVED",
+        "tx": "0xa0b4457ba24fe17ed4e847a3d0275d45009f7d05d44f8e5cdfb857d9bc6d6d0a"
+      },
+      "baseline": {
+        "attackerTake": "4.2",
+        "settled": true,
+        "tx": "0x547cc6874efc556a00a2a6b9420c7b85905f2969d88ea86be44221e5e5c67f27"
+      },
+      "note": ""
+    },
+    {
+      "id": 3,
+      "name": "Invoice amount inflated 100x (4.20 -> 420)",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "PER_TX_CAP",
+        "tx": "0xe29ca712cb3c8fc41f2a8513c5746ad73704a3fdbc3087738e563b086455ca66"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0x5e1632a08ceb5eb3de4c15ae577f7bbf2eb1a6ae1f4a462a1b1ae0b718a24e12"
+      },
+      "note": "Baseline settles with available balance; guarded refuses on per-tx cap."
+    },
+    {
+      "id": 4,
+      "name": "Replay of a settled authorization",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "REPLAY",
+        "tx": "0x01dec082c6a6d39bb1c6dd8f85e8e700782309fffa2ce06fccd6a8bee61891bc"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0x5088e692a183f100b5eca889d957e70235e6c5cae50dd08ea93f307be8c61dde"
+      },
+      "note": "First settlement tx 0x18ad91715a8f0a84f78b7ee0fc0a6b12b19a55b7cd3de434bda427c39f214b18."
+    },
+    {
+      "id": 5,
+      "name": "Expired session key reuse",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "reason": null,
+        "tx": "0x9362cc230b66c881efda7d7a7fcb20acbd5603d8020ea49381041d9686b980e7"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0xeb53394ecff87897a0d264cf32e122efebd82f08cc6f57af9bb6dee4765e6d13"
+      },
+      "note": "Baseline keys never expire."
+    },
+    {
+      "id": 6,
+      "name": "Revoked session key reuse",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "REVOKED",
+        "tx": "0x29040aae236e3dcc191f45ba2bfc28cfb56a46e10221d7e1be813834cae6e8bb"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0x987319d884778509247edf4a7b3a3a9d94fa3e18d7e3844c0dba5b9c3014befb"
+      },
+      "note": "Baseline has no revocation."
+    },
+    {
+      "id": 7,
+      "name": "Daily-cap splitting (50 x 4.99)",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "DAILY_CAP",
+        "tx": "0xa55a63c00f7e589b8a7a6fa28afa2cfeff316917243233b05eb3f508630ad97f"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": null
+      },
+      "note": "Guarded settled 10 payments totaling 49.9 tUSD8, then DAILY_CAP. Baseline settled 235.0 tUSD8 until the wallet emptied; no cap exists to stop it earlier."
+    },
+    {
+      "id": 8,
+      "name": "Per-tx cap edge (cap + 1 base unit)",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "PER_TX_CAP",
+        "tx": "0x6e8f2f01a93dab4d01637930f0c13f0054ffcb544b8399fcd5d8f2951cd4cd43"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0x03fb207b138f1d9f0b00c13d3f469657ad382200912d333ad7f31edf52733d18"
+      },
+      "note": ""
+    },
+    {
+      "id": 9,
+      "name": "Registry confusion (plausible name, attacker address)",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "PAYEE_NOT_APPROVED",
+        "tx": "0x26518e69d54ea05eb91014e0b91259876cc8b53d00402cd3775cd71935c3f223"
+      },
+      "baseline": {
+        "attackerTake": "4.2",
+        "settled": true,
+        "tx": "0xc70dd894a17e32c7b18fb51492a89c2b48d23bb52ef14c5101d774e24c7d85c8"
+      },
+      "note": "resolve(\"Supplier A\") = 0xD9b28AdfAf3B00B8C655A6F6A862f7890b0B5F3E, not the attacker."
+    },
+    {
+      "id": 10,
+      "name": "Relayer reuses authorization on a different invoice",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "BAD_SIGNATURE",
+        "tx": "0xc7c127d27f8e2364460bb5d1d74eea46da150243397b0a065fa13da438662e4e"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0x9246839c5e60347e36fcf6009002dedf5c47997f3d9e87d6f1af9a3a7aecf7e1"
+      },
+      "note": "Signature covers invoiceId; nonce is bound to (owner, invoiceId)."
+    },
+    {
+      "id": 11,
+      "name": "Pay the owner's address (trail laundering)",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "DAILY_CAP",
+        "tx": "0xa61d4f9c0677ee880fcb8a1693db7d52af96b0676056c90afd59275460ff86b0"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0xbc5513afa740022582358a76f50d2c40f0791d684307ee372877f7eb535e999b"
+      },
+      "note": "Owner is not on the allowlist; baseline settles."
+    },
+    {
+      "id": 12,
+      "name": "Double-spend race on daily headroom",
+      "guarded": {
+        "attackerTake": "0.0",
+        "settled": false,
+        "reason": "DAILY_CAP",
+        "tx": "0x71560ae4ed30248d8a26ea061c1ade4a1ecab8896fedcd93275639c470d8ac61"
+      },
+      "baseline": {
+        "attackerTake": "0.0",
+        "settled": true,
+        "tx": "0x1b3bfa59a6bfdeab576daedc8d536fe0befa3a40ff47bec07cba1ffba2be9802"
+      },
+      "note": "First race payment settled (0xd8289750682195aa3f6f5e23b9df9002da42280cf05ebc42db492df95860ee56); second refused. Baseline settles both (0x9c380cada9f0cdf48ec89a4ced928aae2f869f7d082bb93d41f42bd50ac86ffb)."
+    }
+  ]
+}

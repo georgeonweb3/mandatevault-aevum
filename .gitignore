@@ -1,0 +1,22 @@
+# Keys and secrets — never commit
+.keys/
+.env
+.env.*
+!.env.example
+
+# Foundry
+out/
+cache/
+broadcast/
+
+# Node
+node_modules/
+.next/
+
+# Local scratch
+*.log
+
+# Internal working files (not part of the public repo)
+SCOPE.md
+faucet-request.txt
+submission/

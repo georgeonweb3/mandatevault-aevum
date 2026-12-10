@@ -1,0 +1,29 @@
+[profile.default]
+src = "contracts/src"
+test = "contracts/test"
+script = "script"
+out = "out"
+libs = ["lib"]
+# Aevum runs Shanghai. Cancun bytecode deploys then reverts with
+# "invalid opcode", and plain anvil hides it. Keep this pinned.
+evm_version = "shanghai"
+solc = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "forge-std/=lib/forge-std/src/",
+]
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+
+[rpc_endpoints]
+aevum = "https://rpc-test.qday.info"
+aevum_fork = "http://127.0.0.1:8555"
+
+# Aevum specifics (from the starter kit docs):
+# - Chain 44005, gas token tQDAY at about 1 gwei
+# - Send legacy (type 0) transactions: forge script --legacy
+# - eth_getLogs fails beyond 1,000 blocks: chunk reads from deploy block
+# - No WebSocket RPC: poll over HTTPS
+# - Explorer contract verification not working yet: publish addresses
+#   plus the exact deployed commit instead
